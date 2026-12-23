@@ -8,6 +8,11 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
+      - name: Ranger les fichiers
+        run: |
+          mkdir -p content these_app
+          mv [0-9]*.md content/
+          mv __init__.py chapitres.py docx_builder.py donnees.py export_html.py extraction.py figures.py generique.py graph_simple.py indicateurs.py pipeline.py pubmed.py resume_auto.py sources.py these_app/
       - uses: actions/setup-python@v5
         with: { python-version: "3.10" }
       - uses: actions/setup-java@v4
